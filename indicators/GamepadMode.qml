@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -42,10 +43,10 @@ BarIndicator {
     && (effectiveActive || indicatorBlock === "inactive" || inactiveRevealed)
   dimmed: root.hardwareReady && !root.gamepadEnabled
   foreground: root.unavailable
-    ? Color.urgent
-    : (root.gamepadEnabled && Color.shellValues["bar.accent-icons"] === "true"
-      ? Color.pick("bar.icon-accent", Color.accent)
-      : (bar ? bar.barForeground : Color.foreground))
+    ? Commons.Color.urgent
+    : (root.gamepadEnabled && Commons.Color.shellValues["bar.accent-icons"] === "true"
+      ? Commons.Color.pick("bar.icon-accent", Commons.Color.accent)
+      : (bar ? bar.barForeground : Commons.Color.foreground))
 
   Connections {
     target: root.indicatorHost

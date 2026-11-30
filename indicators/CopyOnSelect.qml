@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../CopyOnSelectModel.js" as CopyOnSelectModel
 
@@ -26,10 +27,10 @@ BarIndicator {
     && (effectiveActive || indicatorBlock === "inactive" || inactiveRevealed)
   dimmed: root.ready && !root.featureEnabled
   foreground: root.unavailable
-    ? Color.urgent
-    : (root.featureEnabled && Color.shellValues["bar.accent-icons"] === "true"
-      ? Color.pick("bar.icon-accent", Color.accent)
-      : (bar ? bar.barForeground : Color.foreground))
+    ? Commons.Color.urgent
+    : (root.featureEnabled && Commons.Color.shellValues["bar.accent-icons"] === "true"
+      ? Commons.Color.pick("bar.icon-accent", Commons.Color.accent)
+      : (bar ? bar.barForeground : Commons.Color.foreground))
 
   Connections {
     target: root.indicatorHost
