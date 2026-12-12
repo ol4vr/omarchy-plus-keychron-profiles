@@ -9,6 +9,7 @@ const service = fs.readFileSync(path.join(root, "Service.qml"), "utf8");
 const indicators = fs.readFileSync(path.join(root, "Indicators.qml"), "utf8");
 const gamepad = fs.readFileSync(path.join(root, "indicators", "GamepadMode.qml"), "utf8");
 const copyOnSelect = fs.readFileSync(path.join(root, "indicators", "CopyOnSelect.qml"), "utf8");
+const stayAwake = fs.readFileSync(path.join(root, "indicators", "StayAwake.qml"), "utf8");
 const helper = fs.readFileSync(path.join(root, "keychron-profiles"), "utf8");
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 const thirdParty = fs.readFileSync(path.join(root, "THIRD_PARTY.md"), "utf8");
@@ -57,6 +58,14 @@ test("one directly clickable Gamepad toggle replaces the standalone UI", () => {
   assert.match(indicators, /result\.push\("GamepadMode"\)/);
   assert.match(gamepad, /root\.service\.selectProfile\(root\.gamepadEnabled \? "default" : "gamepad"\)/);
   assert.doesNotMatch(gamepad, /Panel|Popup|Loader|Fn\s*\+/);
+});
+
+test("Stay Awake uses the exact selected Nerd Font glyph without changing behavior", () => {
+  assert.match(stayAwake, /activeText: "\u{F15D2}"/u);
+  assert.match(stayAwake, /inactiveText: "\u{F15D2}"/u);
+  assert.doesNotMatch(stayAwake, /firstPartyServiceFor/);
+  assert.match(stayAwake, /"omarchy-toggle-idle", "--status"/);
+  assert.doesNotMatch(stayAwake, /\uf0176/);
 });
 
 test("toggle state is hardware-confirmed and unavailable states are distinct", () => {

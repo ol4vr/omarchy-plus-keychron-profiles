@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+src=$(cd -- "$(dirname -- "$0")" && pwd)
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+mkdir -p "$work/account/.local/state/omarchy/indicators" "$work/widget" "$work/run"
+chmod 700 "$work/run"
+cp "$src/stay-awake.qml" "$work/test.qml"
+cp "$src/../indicators/StayAwake.qml" "$work/widget/"
+for module in Commons Ui; do ln -s "${OMARCHY_PATH:-/usr/share/omarchy}/shell/$module" "$work/$module"; done
+export HOME="$work/account" XDG_RUNTIME_DIR="$work/run" XDG_STATE_HOME="$work/account/.local/state" XDG_CONFIG_HOME="$work/account/.config" XDG_CACHE_HOME="$work/account/.cache" QT_QPA_PLATFORM=offscreen
+unset HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS
+if ! timeout 14 qs -p "$work/test.qml" >"$work/output" 2>&1; then cat "$work/output" >&2; exit 1; fi
+grep -F 'PASS Stay Awake' "$work/output"
+test ! -e "$HOME/.local/state/omarchy/indicators/stay-awake"

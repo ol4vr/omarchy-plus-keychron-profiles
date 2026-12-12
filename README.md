@@ -25,6 +25,14 @@ For Hugin's wired Keychron K10 HE and Q1 HE, Gamepad Mode behaves as follows:
 There is no profile panel, popup, submenu, app-triggered switching, or separate
 top-bar widget.
 
+The cloned center flyout keeps Omarchy's Stay Awake authority and interaction
+through the supported `omarchy-toggle-idle` status and explicit mutation commands.
+The scoped bar widget watches native marker-directory changes from other clients.
+It uses the exact installed Nerd Font glyph
+`nf-md-lock_open_alert_outline` (`U+F15D2`) for both its active and inactive
+states. Active/inactive colors remain owned by the stock `BarIndicator`
+theming.
+
 The `0.3.0-candidate.1` source candidate supports the accepted K10 HE identities
 (`3434:0ea0`, `3434:0ea1`) and Hugin's observed Q1 HE identity
 (`3434:0b16`). Exactly one supported keyboard must be connected. If both are
